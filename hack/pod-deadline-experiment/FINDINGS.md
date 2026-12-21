@@ -97,22 +97,23 @@ The observations reinforce, rather than replace, the existing policy:
 
 ## Recommendation and decision
 
-Do not accept the Pod deadline as deterministic writer-exit proof. Confidence:
-9/10. The formula and observed counterexamples both reject that claim.
+Do not accept the Pod deadline as deterministic writer-exit proof. The formula
+and observed counterexamples both reject that claim.
 
 Maintainers should choose the issue scope before implementation:
 
 1. If #695 seeks best-effort reclamation, the Pod deadline remains viable only
    with an explicit decision to shorten the effective workload budget, define
-   short-deadline behavior, and add Pod-aware failure-reason mapping. Confidence
-   in this being a useful but incomplete optimization: 6/10.
+   short-deadline behavior, and add Pod-aware failure-reason mapping. This is a
+   useful but incomplete optimization.
 2. If #695 requires deterministic preservation of termination evidence, use a
    narrowly scoped, UID-fenced source-Pod finalizer and define an administrative
    release path. This follows the existing restore precedent. Architectural
-   confidence: 8/10; this experiment did not test a finalizer implementation.
+   suitability requires separate validation because this experiment did not
+   test a finalizer implementation.
 3. If the bounded storage leak does not justify another lifecycle protocol,
-   retain the current fail-closed warning behavior. Consistency with current
-   policy: 9/10.
+   retain the current fail-closed warning behavior, consistent with current
+   policy.
 
 The local Linux/arm64 kind environment is experimental provenance, not a
 condition for choosing the issue scope. The controller behavior and observed
