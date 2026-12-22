@@ -14,8 +14,7 @@ its terminated container statuses for non-target artifact cleanup.
 
 ## Environment
 
-- macOS 27.2.1 on arm64
-- Docker Desktop engine 29.4.3 on arm64
+- Local arm64 kind environment
 - kind 0.33.0
 - Kubernetes and matching kubectl 1.32.11 and 1.34.3
 - Pinned multi-architecture kind node images
@@ -115,7 +114,7 @@ Maintainers should choose the issue scope before implementation:
    retain the current fail-closed warning behavior, consistent with current
    policy.
 
-The local Linux/arm64 kind environment is experimental provenance, not a
+The local arm64 kind environment is experimental provenance, not a
 condition for choosing the issue scope. The controller behavior and observed
 counterexamples are sufficient to reject a deterministic guarantee from a
 fixed margin.
